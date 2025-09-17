@@ -1,0 +1,30 @@
+modules:
+  jira:adminPage:
+    - key: forge-training-app-admin-page
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Forge Training App
+      pages:
+        - title: Token Configuration
+          route: token-config
+          icon: https://cdn-icons-png.flaticon.com/512/61/61457.png
+        - title: Pull Requests list
+          route: pull-requests-list
+          icon: https://cdn-icons-png.flaticon.com/512/61/61457.png
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+permissions:
+  scopes:
+    - storage:app
+app:
+  runtime:
+    name: nodejs22.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/d3ba7d8d-18a5-4f2a-b7fd-274e2bd73a2a
